@@ -1,110 +1,127 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>SWARM SHIFT — 흐름을 바꾸는 게임</title>
+<title>SWARM SHIFT — Control the flow</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--line:#26364d;--muted:#91a3bb;--cyan:#62e6e0;--violet:#a58bff;--orange:#ffb86b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#172943 0%,var(--bg) 55%);color:#edf5ff;font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;min-height:100vh}
-button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#142137;border-radius:10px;padding:10px 14px;transition:.16s}
-button:hover{border-color:var(--cyan);transform:translateY(-1px)}button:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.wrap{max-width:1240px;margin:auto;padding:24px 22px 36px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1px solid #4dd8d0;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:900;box-shadow:0 0 22px #4dd8d022}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em}.brand strong{font-size:17px;letter-spacing:.13em}
-.status{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
-.stage{position:relative;border:1px solid #263c56;border-radius:18px;overflow:hidden;background:#091321;min-height:560px;box-shadow:0 24px 80px #0007}
-canvas{display:block;width:100%;height:100%;min-height:560px;touch-action:none}
-.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#07101bdc;backdrop-filter:blur(8px);padding:24px;text-align:center}
-.dialog{max-width:480px}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--cyan);font-weight:800}.dialog h1{font-size:clamp(34px,6vw,58px);line-height:.98;margin:14px 0}.dialog p{color:#aebed1;line-height:1.7;font-size:14px}.primary{background:linear-gradient(110deg,#40cfc7,#8c8cff);border:0;color:#06121d;font-weight:900;padding:13px 24px;margin-top:12px}
-.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:8px;pointer-events:none;flex-wrap:wrap}.metric{background:#0b1625dd;border:1px solid #2b4058;border-radius:10px;padding:8px 11px;min-width:82px}.metric span{display:block;color:#91a3bb;font-size:10px;letter-spacing:.1em}.metric b{font-size:18px;font-variant-numeric:tabular-nums}
-.hint{position:absolute;bottom:14px;left:14px;color:#a9bbce;background:#0b1625d9;border:1px solid #2b4058;border-radius:9px;padding:8px 11px;font-size:11px;pointer-events:none}
-.side{display:flex;flex-direction:column;gap:12px}.card{background:linear-gradient(145deg,#111e31,#0d1727);border:1px solid var(--line);border-radius:15px;padding:16px}.card h2{font-size:12px;letter-spacing:.15em;color:#9eb1c9;margin:0 0 14px}
-.objective{font-size:13px;line-height:1.6;color:#d6e3f2}.bar{height:8px;border-radius:20px;background:#26364b;overflow:hidden;margin:9px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:20px;transition:width .2s}
-.controls{display:grid;gap:8px}.control{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c1d0e0}.key{border:1px solid #40536b;background:#0b1524;border-radius:6px;padding:3px 7px;color:#fff;font-size:10px}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools button{font-size:11px;padding:9px 6px}.tools button.active{border-color:var(--cyan);background:#16303a;color:var(--cyan)}
-.note{color:#8295ad;font-size:11px;line-height:1.6}.upgrade{display:grid;gap:8px}.upgrade button{text-align:left;font-size:12px}.upgrade button b{display:block;color:var(--cyan);margin-bottom:3px}
-.footer{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:#70839c;font-size:10px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.stage,canvas{min-height:470px}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .card:first-child{grid-column:1/-1}}
-@media(max-width:520px){.wrap{padding:14px 10px 24px}.top{margin-bottom:12px}.status{display:none}.side{grid-template-columns:1fr 1fr}.stage,canvas{min-height:430px}.metric{min-width:66px;padding:6px 8px}.metric b{font-size:15px}.hint{font-size:10px;max-width:85%}}
+:root{color-scheme:dark;--bg:#080d18;--panel:#101b2d;--line:#293c55;--muted:#91a3bb;--cyan:#65e7df;--violet:#a58bff;--amber:#ffbd72}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 48% -20%,#1a2c46 0%,#080d18 58%);color:#edf5ff;font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#15243a;border-radius:10px;padding:10px 12px;transition:border-color .15s,background .15s}button:hover{border-color:var(--cyan)}button:disabled{opacity:.35;cursor:not-allowed}
+.wrap{max-width:1320px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:15px}.brand{display:flex;align-items:center;gap:12px}.mark{width:40px;height:40px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:900;box-shadow:0 0 24px #65e7df22}.brand strong{letter-spacing:.15em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;margin-top:3px}.top-right{display:flex;gap:8px;align-items:center}.status{color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:15px}.stage{position:relative;min-width:0;border:1px solid #2b405a;border-radius:18px;overflow:hidden;background:#081321;box-shadow:0 22px 70px #0007}canvas{width:100%;height:100%;min-height:590px;display:block;touch-action:none}
+.hud{position:absolute;top:13px;left:13px;right:13px;display:flex;gap:7px;flex-wrap:wrap;pointer-events:none}.metric{background:#0a1625df;border:1px solid #2c415a;border-radius:10px;padding:7px 10px;min-width:74px}.metric span{display:block;color:#93a8c1;font-size:9px;letter-spacing:.12em}.metric b{font-size:17px;font-variant-numeric:tabular-nums}.metric.combo b{color:var(--amber)}
+.hint{position:absolute;left:13px;bottom:13px;padding:8px 10px;background:#0a1625e8;border:1px solid #2c415a;border-radius:9px;color:#b5c5d8;font-size:10px;pointer-events:none}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:22px;background:#07101bdc;backdrop-filter:blur(9px);text-align:center}.overlay[hidden]{display:none}.dialog{width:min(500px,100%)}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.23em}.dialog h1{font-size:clamp(34px,6vw,58px);line-height:.98;margin:14px 0}.dialog p{color:#afbed0;line-height:1.75;font-size:13px}.primary{margin-top:12px;padding:13px 25px;border:0;background:linear-gradient(110deg,#58ded5,#a18aff);color:#07121e;font-weight:900}.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.choice{padding:13px 9px;text-align:left;min-height:105px}.choice b{display:block;color:var(--cyan);font-size:12px;margin-bottom:7px}.choice span{font-size:11px;color:#b2c2d5;line-height:1.5}
+.side{display:flex;flex-direction:column;gap:11px}.card{padding:15px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#121f32,#0d1727)}.card h2{margin:0 0 12px;color:#9eb2ca;font-size:11px;letter-spacing:.16em}.objective{font-size:12px;line-height:1.65;color:#d7e4f2}.bar{height:7px;border-radius:10px;background:#27384e;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .18s}.rowline{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#b8c8d9}.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tools button{font-size:11px;padding:9px 5px}.tools button.active{border-color:var(--cyan);background:#16333a;color:var(--cyan)}.note{font-size:10px;line-height:1.6;color:#8195ad;margin:10px 0 0}.controls{display:grid;gap:8px}.key{border:1px solid #40536b;background:#0a1524;border-radius:6px;padding:3px 7px;color:#fff;font-size:9px}.upgrade-list{display:grid;gap:7px}.upgrade-list button{text-align:left;font-size:11px;padding:9px}.upgrade-list b{display:block;color:var(--cyan);margin-bottom:3px}.upgrade-list small{color:#9aacc2}.footer{display:flex;justify-content:space-between;gap:12px;color:#71849c;font-size:10px;margin-top:13px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .card:first-child{grid-column:1/-1}canvas{min-height:500px}}
+@media(max-width:560px){.wrap{padding:12px 9px}.status{display:none}.brand strong{font-size:14px}.stage{border-radius:13px}canvas{min-height:460px}.side{grid-template-columns:1fr 1fr}.card{padding:12px}.metric{min-width:62px;padding:6px 7px}.metric b{font-size:15px}.choice-grid{grid-template-columns:1fr}.choice{min-height:0}.footer{font-size:9px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="mark">S</div><div><strong>SWARM SHIFT</strong><small>FIELD CONTROL EXPERIMENT / 001</small></div></div><div class="status">프로토타입 · 브라우저 플레이 가능 · 저장 데이터는 이 기기에 보관</div></header>
+<header class="top"><div class="brand"><div class="mark">S</div><div><strong>SWARM SHIFT</strong><small>FIELD CONTROL LAB / BUILD 0.2</small></div></div><div class="top-right"><span class="status">군집 물리 · 연쇄 처리 · 단계형 미션</span><button id="soundBtn" aria-pressed="false">효과음 켜기</button></div></header>
 <main class="layout">
-<section class="stage" id="stage">
-<canvas id="game" aria-label="군집 흐름 제어 게임 화면"></canvas>
-<div class="hud"><div class="metric"><span>처리량</span><b id="score">0</b></div><div class="metric"><span>목표</span><b id="target">250</b></div><div class="metric"><span>잔여 시간</span><b id="time">90</b></div><div class="metric"><span>에너지</span><b id="energy">100%</b></div></div>
-<div class="hint" id="hint">마우스를 누른 채 움직여 흐름을 끌어당기세요 · 우클릭은 밀어내기</div>
-<div class="overlay" id="start"><div class="dialog"><div class="eyebrow">A DIFFERENT KIND OF CONTROL</div><h1>흐름을<br>바꾸십시오.</h1><p>수백 개의 입자는 각자의 규칙으로 움직입니다.<br>직접 잡지 말고, 흐름을 바꿔 목표 구역으로 유도하세요.<br>제한 시간 안에 250개를 처리하면 다음 단계로 넘어갑니다.</p><button class="primary" id="startBtn">실험 시작</button></div></div>
-<div class="overlay" id="end" hidden><div class="dialog"><div class="eyebrow" id="endEyebrow">EXPERIMENT COMPLETE</div><h1 id="endTitle">흐름 안정화</h1><p id="endText"></p><button class="primary" id="againBtn">다시 도전</button></div></div>
+<section class="stage">
+<canvas id="game" aria-label="입자 군집을 조작하는 게임 화면"></canvas>
+<div class="hud">
+<div class="metric"><span>처리량</span><b id="score">0</b></div>
+<div class="metric"><span>목표</span><b id="target">180</b></div>
+<div class="metric"><span>남은 시간</span><b id="time">75</b></div>
+<div class="metric"><span>에너지</span><b id="energy">100%</b></div>
+<div class="metric combo"><span>연속 처리</span><b id="combo">x1</b></div>
+</div>
+<div class="hint" id="hint">마우스를 누르고 움직여 흐름을 바꾸세요 · 반응 구역은 오른쪽입니다.</div>
+<div class="overlay" id="start"><div class="dialog"><div class="eyebrow">CONTROL THE FLOW</div><h1>움직임을<br>설계하십시오.</h1><p>입자 하나를 잡을 수는 없습니다. 대신 힘의 장을 그려 수백 개의 흐름을 바꾸세요.<br>연속으로 반응 구역에 보내면 콤보와 에너지를 얻습니다.</p><p><b>좌클릭·터치</b> 끌어당김 · <b>밀어내기 선택</b> 후 좌클릭 · <b>Space</b> 충격파 · <b>P</b> 일시정지</p><button class="primary" id="startBtn">첫 번째 실험 시작</button></div></div>
+<div class="overlay" id="upgradeOverlay" hidden><div class="dialog"><div class="eyebrow">SYSTEM CALIBRATION</div><h1>장치를<br>개선하십시오.</h1><p>실험 구간을 통과했습니다. 다음 구간에 적용할 업그레이드를 선택하세요.</p><div class="choice-grid">
+<button class="choice" data-choice="field"><b>자기장 코일</b><span>필드 영향 반경과 힘을 강화합니다.</span></button>
+<button class="choice" data-choice="battery"><b>고밀도 전지</b><span>최대 에너지와 회복 속도를 높입니다.</span></button>
+<button class="choice" data-choice="pulse"><b>충격파 증폭기</b><span>충격파 범위와 밀어내는 힘을 높입니다.</span></button>
+</div></div></div>
+<div class="overlay" id="pauseOverlay" hidden><div class="dialog"><div class="eyebrow">SIMULATION PAUSED</div><h1>일시 정지</h1><p>흐름을 분석한 뒤 다시 시작하세요.</p><button class="primary" id="resumeBtn">계속하기</button></div></div>
+<div class="overlay" id="endOverlay" hidden><div class="dialog"><div class="eyebrow" id="endEyebrow">RUN COMPLETE</div><h1 id="endTitle">실험 종료</h1><p id="endText"></p><button class="primary" id="againBtn">다시 도전</button></div></div>
 </section>
 <aside class="side">
-<div class="card"><h2>MISSION</h2><div class="objective" id="mission">입자를 오른쪽 반응 구역으로 유도하십시오. 반응 구역에 도달한 입자만 처리량에 반영됩니다.</div><div class="bar"><i id="progress"></i></div><div class="control"><span>최고 기록</span><b id="best">0</b></div></div>
-<div class="card"><h2>FIELD TOOLS</h2><div class="tools"><button class="active" data-tool="attract">끌어당김 <span class="key">좌클릭</span></button><button data-tool="repel">밀어내기 <span class="key">우클릭</span></button></div><p class="note">마우스 또는 손가락으로 필드를 그리세요. 오래 누를수록 에너지가 소모됩니다.</p></div>
-<div class="card"><h2>CONTROL</h2><div class="controls"><div class="control"><span>필드 방향 전환</span><span class="key">우클릭</span></div><div class="control"><span>충격파 방출</span><span class="key">SPACE</span></div><div class="control"><span>일시 정지</span><span class="key">P</span></div><div class="control"><span>재시작</span><span class="key">R</span></div></div></div>
-<div class="card"><h2>UPGRADES</h2><div class="upgrade" id="upgrades"><button data-up="force"><b>자기장 증폭</b>필드 영향 범위 +20%</button><button data-up="capacity"><b>에너지 셀</b>에너지 최대치 +25%</button><button data-up="pulse"><b>충격파 강화</b>충격파 범위 +25%</button></div></div>
+<div class="card"><h2>MISSION CONTROL</h2><div class="objective" id="mission">입자를 오른쪽 반응 구역으로 유도하세요. 목표량을 채우면 다음 구간이 열립니다.</div><div class="bar"><i id="progress"></i></div><div class="rowline"><span>최고 기록</span><b id="best">0</b></div><div class="rowline" style="margin-top:7px"><span>실험 구간</span><b id="stageNum">1 / 3</b></div></div>
+<div class="card"><h2>FIELD TOOLS</h2><div class="tools"><button class="active" data-tool="attract">끌어당김</button><button data-tool="repel">밀어내기</button></div><p class="note">필드를 누른 채 움직이세요. 에너지는 사용하지 않을 때 회복됩니다.</p></div>
+<div class="card"><h2>CONTROLS</h2><div class="controls"><div class="rowline"><span>충격파</span><span class="key">SPACE</span></div><div class="rowline"><span>일시 정지</span><span class="key">P</span></div><div class="rowline"><span>재시작</span><span class="key">R</span></div><div class="rowline"><span>필드 전환</span><span class="key">화면 버튼</span></div></div></div>
+<div class="card"><h2>FIELD UPGRADES</h2><div class="upgrade-list">
+<button data-up="field"><b>자기장 코일</b><small>필드 성능 강화 · 비용 1 크레딧</small></button>
+<button data-up="battery"><b>고밀도 전지</b><small>에너지 용량 강화 · 비용 1 크레딧</small></button>
+<button data-up="pulse"><b>충격파 증폭기</b><small>충격파 강화 · 비용 1 크레딧</small></button>
+</div><p class="note" id="credits">개선 크레딧: 0 · 구간 통과 시 획득</p></div>
 </aside>
 </main>
-<footer class="footer"><span>SWARM SHIFT · PROTOTYPE 0.1</span><span>목표는 파괴가 아니라 흐름의 설계입니다.</span></footer>
+<footer class="footer"><span>SWARM SHIFT · PROTOTYPE 0.2</span><span>흐름을 읽고, 힘을 배치하고, 연쇄를 만드세요.</span></footer>
 </div>
 <script>
 (()=>{
 'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-const ui={score:$('score'),target:$('target'),time:$('time'),energy:$('energy'),progress:$('progress'),best:$('best'),mission:$('mission'),hint:$('hint'),start:$('start'),end:$('end')};
-const state={running:false,paused:false,score:0,target:250,time:90,energy:100,maxEnergy:100,force:1,pulse:1,tool:'attract',particles:[],fields:[],bursts:[],spawn:0,last:0,level:1,processed:0,missed:0,high:Number(localStorage.getItem('swarmShiftBest')||0),pointer:null,drag:false,won:false};
-let W=900,H=560,dpr=1;
+const ui={score:$('score'),target:$('target'),time:$('time'),energy:$('energy'),combo:$('combo'),progress:$('progress'),best:$('best'),mission:$('mission'),hint:$('hint'),stage:$('stageNum'),credits:$('credits')};
+const cfg=[
+ {target:180,time:75,name:'기본 유도',desc:'열린 공간에서 입자의 흐름을 반응 구역으로 연결하세요.',obstacles:[]},
+ {target:260,time:85,name:'흐름 분기',desc:'중앙의 장애물이 흐름을 가릅니다. 장애물 바깥으로 우회시키세요.',obstacles:[{x:.43,y:.24,w:.055,h:.43},{x:.62,y:.48,w:.055,h:.36}]},
+ {target:340,time:95,name:'혼합 군집',desc:'무거운 입자는 필드에 둔감하고, 가벼운 입자는 쉽게 방향이 바뀝니다.',obstacles:[{x:.36,y:.18,w:.05,h:.34},{x:.53,y:.53,w:.05,h:.34},{x:.69,y:.25,w:.045,h:.5}]}
+];
+const S={running:false,paused:false,stage:0,score:0,time:75,target:180,energy:100,maxEnergy:100,regen:6,fieldPower:1,fieldRadius:160,pulsePower:1,tool:'attract',particles:[],bursts:[],pointer:null,drag:false,spawn:0,last:0,credits:0,combo:1,comboUntil:0,lastHit:0,high:Number(localStorage.getItem('swarmShiftBest')||0),obstacles:[],sound:false,audio:null,done:false,levelSpawn:0};
+let W=900,H=590,DPR=1,raf=0;
 const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(!state.particles.length)seed(150)}
-function seed(n){for(let i=0;i<n;i++)state.particles.push({x:rand(18,W*.42),y:rand(70,H-25),vx:rand(.1,1.2),vy:rand(-.7,.7),r:rand(1.7,3.2),h:rand(168,195),life:0})}
-function reset(){state.running=false;state.paused=false;state.score=0;state.target=250;state.time=90;state.energy=state.maxEnergy;state.level=1;state.processed=0;state.missed=0;state.particles=[];state.fields=[];state.bursts=[];state.spawn=0;state.force=1;state.pulse=1;state.maxEnergy=100;seed(180);updateUI()}
-function start(){reset();state.running=true;ui.start.hidden=true;ui.end.hidden=true;state.last=performance.now();requestAnimationFrame(loop)}
-function finish(win){state.running=false;state.won=win;ui.end.hidden=false;$('endEyebrow').textContent=win?'EXPERIMENT COMPLETE':'SIGNAL LOST';$('endTitle').textContent=win?'흐름 안정화':'흐름 제어 실패';$('endText').textContent=win?'목표 처리량을 달성했습니다. '+state.score+'개를 처리했습니다. 다음 실험에서는 더 빠르고 복잡한 흐름이 나타납니다.':'시간이 끝났습니다. '+state.score+'개를 처리했습니다. 필드를 길게 긋기보다 입자 흐름의 앞쪽에 짧게 배치해 보세요.';if(state.score>state.high){state.high=state.score;localStorage.setItem('swarmShiftBest',String(state.high))}updateUI()}
-function updateUI(){ui.score.textContent=state.score;ui.target.textContent=state.target;ui.time.textContent=Math.ceil(state.time);ui.energy.textContent=Math.round(state.energy/state.maxEnergy*100)+'%';ui.progress.style.width=clamp(state.score/state.target*100,0,100)+'%';ui.best.textContent=state.high}
-function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-canvas.addEventListener('pointerdown',e=>{if(!state.running||state.paused)return;canvas.setPointerCapture(e.pointerId);state.drag=true;state.pointer=pos(e);state.tool=e.button===2?'repel':state.tool;});
-canvas.addEventListener('pointermove',e=>{if(state.drag)state.pointer=pos(e)});
-canvas.addEventListener('pointerup',()=>{state.drag=false;state.pointer=null});
-canvas.addEventListener('contextmenu',e=>e.preventDefault());
-document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{state.tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));ui.hint.textContent=state.tool==='attract'?'끌어당김 필드: 좌클릭을 누르고 움직이세요.':'밀어내기 필드: 좌클릭을 누르고 움직이세요.'}));
-function pulse(){if(!state.running||state.paused||state.energy<25)return;state.energy-=25;state.bursts.push({x:W*.48,y:H*.5,r:4,max:190*state.pulse,life:0});for(const p of state.particles){const dx=p.x-W*.48,dy=p.y-H*.5,d=Math.hypot(dx,dy)||1;if(d<190*state.pulse){p.vx+=dx/d*5;p.vy+=dy/d*5}}}
-function upgrade(type){if(!state.running)return;if(type==='force')state.force*=1.2;if(type==='capacity'){state.maxEnergy+=25;state.energy=Math.min(state.maxEnergy,state.energy+25)}if(type==='pulse')state.pulse*=1.25;document.querySelectorAll('[data-up]').forEach(b=>b.disabled=true);setTimeout(()=>document.querySelectorAll('[data-up]').forEach(b=>b.disabled=false),5000)}
-document.querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click',()=>upgrade(b.dataset.up)));
-function update(dt){if(!state.running||state.paused)return;state.time-=dt;if(state.time<=0){state.time=0;finish(state.score>=state.target);return}
-state.energy=Math.min(state.maxEnergy,state.energy+dt*5.5);
-state.spawn+=dt*(14+state.level*2);while(state.spawn>=1&&state.particles.length<620){state.spawn--;state.particles.push({x:rand(3,20),y:rand(75,H-18),vx:rand(.3,1.2),vy:rand(-.5,.5),r:rand(1.8,3),h:rand(168,195),life:0})}
-const field=state.pointer&&state.drag&&state.energy>0?state.pointer:null;
-if(field){state.energy=Math.max(0,state.energy-dt*13);for(let i=0;i<state.particles.length;i++){const p=state.particles[i],dx=field.x-p.x,dy=field.y-p.y,d2=dx*dx+dy*dy;if(d2<190*190&&d2>1){const d=Math.sqrt(d2),f=(1-d/190)*state.force*(state.tool==='attract'?1:-1)*dt*95;p.vx+=dx/d*f;p.vy+=dy/d*f}}}
-for(let i=state.particles.length-1;i>=0;i--){const p=state.particles[i];p.life+=dt;
-const tx=W*.86,ty=H*.5,dx=tx-p.x,dy=ty-p.y;
-p.vx+=dx*.00065*dt*60;p.vy+=dy*.0005*dt*60;
-p.vx+=Math.sin(p.y*.025+p.life*2)*.018;p.vy+=Math.cos(p.x*.018+p.life)*.018;
-p.vx*=.992;p.vy*=.992;p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;
-if(p.y<65){p.y=65;p.vy=Math.abs(p.vy)*.7}if(p.y>H-12){p.y=H-12;p.vy=-Math.abs(p.vy)*.7}
-if(p.x>W*.83&&Math.abs(p.y-H*.5)<76){state.particles.splice(i,1);state.score++;state.processed++;if(state.score>=state.target){finish(true);return}}
-else if(p.x>W+15||p.life>32){state.particles.splice(i,1);state.missed++}
+function resize(){const r=canvas.getBoundingClientRect();DPR=Math.min(window.devicePixelRatio||1,2);W=Math.max(320,r.width);H=Math.max(420,r.height);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);S.obstacles=cfg[S.stage].obstacles.map(o=>({x:o.x*W,y:o.y*H,w:o.w*W,h:o.h*H}));draw()}
+function addParticle(x,y,type){const heavy=type==='heavy',light=type==='light';S.particles.push({x,y,vx:rand(.1,1.3),vy:rand(-.8,.8),r:heavy?4.1:light?2.1:rand(2.2,3.2),mass:heavy?2.5:light?.55:1,h:heavy?32:light?190:174,life:0,type})}
+function seed(n){for(let i=0;i<n;i++){const roll=Math.random();addParticle(rand(15,W*.27),rand(78,H-18),S.stage===2?(roll<.18?'heavy':roll<.42?'light':'normal'):'normal')}}
+function setupStage(index){S.stage=index;S.target=cfg[index].target;S.time=cfg[index].time;S.score=0;S.combo=1;S.comboUntil=0;S.lastHit=0;S.particles=[];S.bursts=[];S.spawn=0;S.levelSpawn=0;S.obstacles=cfg[index].obstacles.map(o=>({x:o.x*W,y:o.y*H,w:o.w*W,h:o.h*H}));seed(190+index*35);ui.mission.textContent=cfg[index].desc;ui.stage.textContent=(index+1)+' / '+cfg.length;updateUI()}
+function reset(){S.running=false;S.paused=false;S.done=false;S.energy=100;S.maxEnergy=100;S.regen=6;S.fieldPower=1;S.fieldRadius=160;S.pulsePower=1;S.credits=0;S.pointer=null;S.drag=false;setupStage(0);updateUI()}
+function show(id){$(id).hidden=false}function hide(id){$(id).hidden=true}
+function start(){reset();hide('start');hide('endOverlay');hide('upgradeOverlay');hide('pauseOverlay');S.running=true;S.last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function updateUI(){ui.score.textContent=S.score;ui.target.textContent=S.target;ui.time.textContent=Math.ceil(S.time);ui.energy.textContent=Math.round(S.energy/S.maxEnergy*100)+'%';ui.combo.textContent='x'+S.combo;ui.progress.style.width=clamp(S.score/S.target*100,0,100)+'%';ui.best.textContent=S.high;ui.credits.textContent='개선 크레딧: '+S.credits+' · 구간 통과 시 획득';document.querySelectorAll('[data-up]').forEach(b=>b.disabled=S.credits<1)}
+function tone(freq=440,duration=.06){if(!S.sound)return;try{S.audio??=new (window.AudioContext||window.webkitAudioContext)();const o=S.audio.createOscillator(),g=S.audio.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.035,S.audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,S.audio.currentTime+duration);o.connect(g);g.connect(S.audio.destination);o.start();o.stop(S.audio.currentTime+duration)}catch(e){}}
+function finishRun(win){S.running=false;S.done=true;cancelAnimationFrame(raf);if(S.score>S.high){S.high=S.score;localStorage.setItem('swarmShiftBest',String(S.high))}$('endEyebrow').textContent=win?'ALL SYSTEMS STABLE':'SIGNAL LOST';$('endTitle').textContent=win?'전체 실험 완료':'실험 실패';$('endText').textContent=win?'3개 실험 구간을 모두 통과했습니다. 마지막 구간 처리량: '+S.score+'. 최고 기록은 '+S.high+'입니다.':'목표 처리량에 도달하지 못했습니다. 이번 처리량은 '+S.score+'입니다. 필드를 입자 무리의 앞쪽에 짧게 배치해 흐름을 유도해 보세요.';show('endOverlay');updateUI()}
+function stageClear(){S.running=false;S.credits++;if(S.stage===cfg.length-1){finishRun(true);return}show('upgradeOverlay');updateUI();tone(660,.16)}
+function chooseUpgrade(kind){if(kind==='field'){S.fieldPower*=1.22;S.fieldRadius*=1.08}else if(kind==='battery'){S.maxEnergy+=25;S.energy=S.maxEnergy;S.regen+=1.2}else if(kind==='pulse')S.pulsePower*=1.3;hide('upgradeOverlay');setupStage(S.stage+1);S.running=true;S.last=performance.now();raf=requestAnimationFrame(loop)}
+function buyUpgrade(kind){if(!S.running||S.credits<1)return;S.credits--;if(kind==='field'){S.fieldPower*=1.15;S.fieldRadius*=1.06}else if(kind==='battery'){S.maxEnergy+=20;S.energy=Math.min(S.maxEnergy,S.energy+30);S.regen+=.7}else if(kind==='pulse')S.pulsePower*=1.2;updateUI();tone(520,.07)}
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{if(!S.running||S.paused)return;if(e.button===2){S.tool='repel';syncTool()}canvas.setPointerCapture(e.pointerId);S.drag=true;S.pointer=point(e)});
+canvas.addEventListener('pointermove',e=>{if(S.drag)S.pointer=point(e)});
+function release(){S.drag=false;S.pointer=null}
+canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('contextmenu',e=>e.preventDefault());
+function syncTool(){document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===S.tool));ui.hint.textContent=S.tool==='attract'?'끌어당김: 좌클릭 또는 터치로 필드를 그리세요.':'밀어내기: 좌클릭 또는 터치로 필드를 그리세요.'}
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{S.tool=b.dataset.tool;syncTool()}));
+document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>chooseUpgrade(b.dataset.choice)));
+document.querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click',()=>buyUpgrade(b.dataset.up)));
+function pulse(){if(!S.running||S.paused||S.energy<28)return;S.energy-=28;const x=W*.48,y=H*.5,r=190*S.pulsePower;S.bursts.push({x,y,r:5,max:r,life:0});for(const p of S.particles){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;if(d<r){const f=(1-d/r)*7*S.pulsePower/p.mass;p.vx+=dx/d*f;p.vy+=dy/d*f}}tone(180,.2)}
+function obstacleCollision(p,o){const nx=clamp(p.x,o.x,o.x+o.w),ny=clamp(p.y,o.y,o.y+o.h),dx=p.x-nx,dy=p.y-ny,d2=dx*dx+dy*dy;if(d2<p.r*p.r){const d=Math.sqrt(d2)||.001,over=p.r-d;p.x+=dx/d*over;p.y+=dy/d*over;const dot=p.vx*dx/d+p.vy*dy/d;if(dot<0){p.vx-=1.55*dot*dx/d;p.vy-=1.55*dot*dy/d}}}
+function collideParticles(){const cell=13,grid=new Map();for(let i=0;i<S.particles.length;i++){const p=S.particles[i],cx=Math.floor(p.x/cell),cy=Math.floor(p.y/cell),k=cx+','+cy;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i)}
+for(let i=0;i<S.particles.length;i++){const a=S.particles[i],cx=Math.floor(a.x/cell),cy=Math.floor(a.y/cell);for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const list=grid.get((cx+ox)+','+(cy+oy));if(!list)continue;for(const j of list){if(j<=i)continue;const b=S.particles[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy,min=a.r+b.r;if(d2>0&&d2<min*min){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,over=(min-d)*.5,invA=1/a.mass,invB=1/b.mass,sum=invA+invB;a.x-=nx*over*invA/sum*2;a.y-=ny*over*invA/sum*2;b.x+=nx*over*invB/sum*2;b.y+=ny*over*invB/sum*2;const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){const impulse=-(1.12)*rel/sum;a.vx-=impulse*invA*nx;a.vy-=impulse*invA*ny;b.vx+=impulse*invB*nx;b.vy+=impulse*invB*ny}}}}}}
+function processed(){const now=performance.now()/1000;if(now-S.lastHit<1.35)S.combo=Math.min(8,S.combo+1);else S.combo=1;S.lastHit=now;S.comboUntil=now+1.35;S.score+=S.combo;tone(420+S.combo*55,.045);if(S.score>=S.target){stageClear()}}
+function update(dt){if(!S.running||S.paused)return;S.time-=dt;if(S.time<=0){S.time=0;finishRun(false);return}
+S.energy=Math.min(S.maxEnergy,S.energy+dt*S.regen);
+S.spawn+=dt*(15+S.stage*3);while(S.spawn>=1&&S.particles.length<720){S.spawn--;const roll=Math.random();addParticle(rand(5,24),rand(75,H-18),S.stage===2?(roll<.18?'heavy':roll<.44?'light':'normal'):'normal')}
+if(S.drag&&S.pointer&&S.energy>0){S.energy=Math.max(0,S.energy-dt*14);for(const p of S.particles){const dx=S.pointer.x-p.x,dy=S.pointer.y-p.y,d2=dx*dx+dy*dy;if(d2<S.fieldRadius*S.fieldRadius&&d2>1){const d=Math.sqrt(d2),f=(1-d/S.fieldRadius)*S.fieldPower*(S.tool==='attract'?1:-1)*dt*115/p.mass;p.vx+=dx/d*f;p.vy+=dy/d*f}}}
+for(let i=S.particles.length-1;i>=0;i--){const p=S.particles[i];p.life+=dt;const dx=W*.86-p.x,dy=H*.5-p.y;p.vx+=dx*.00043*dt*60/p.mass;p.vy+=dy*.00034*dt*60/p.mass;p.vx+=Math.sin(p.y*.022+p.life*1.7)*.012/p.mass;p.vy+=Math.cos(p.x*.016+p.life)*.012/p.mass;p.vx*=.994;p.vy*=.994;p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;
+if(p.y<65){p.y=65;p.vy=Math.abs(p.vy)*.65}if(p.y>H-10){p.y=H-10;p.vy=-Math.abs(p.vy)*.65}
+for(const o of S.obstacles)obstacleCollision(p,o);
+if(p.x>W*.83&&Math.abs(p.y-H*.5)<84){S.particles.splice(i,1);processed();if(!S.running)return}
+else if(p.x>W+15||p.life>36)S.particles.splice(i,1)
 }
-for(const b of state.bursts){b.life+=dt;b.r+=(b.max-b.r)*dt*5}state.bursts=state.bursts.filter(b=>b.life<.7);
-if(state.processed>0&&state.processed%50===0){state.level=Math.floor(state.processed/50)+1;state.processed++}
-updateUI()}
-function draw(){ctx.clearRect(0,0,W,H);const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0b1a2b');bg.addColorStop(1,'#07111e');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-ctx.strokeStyle='#1a3046';ctx.lineWidth=1;for(let x=0;x<W;x+=42){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=42){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
-ctx.fillStyle='#102b3b';ctx.fillRect(W*.83,H*.5-82,W*.17,164);ctx.strokeStyle='#53ded5';ctx.lineWidth=2;ctx.strokeRect(W*.83,H*.5-82,W*.17,164);ctx.fillStyle='#6ce9df';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('REACTOR',W*.915,H*.5-8);ctx.font='10px system-ui';ctx.fillText('INPUT ZONE',W*.915,H*.5+10);
-ctx.setLineDash([5,8]);ctx.strokeStyle='#416078';ctx.beginPath();ctx.moveTo(W*.83,H*.5-110);ctx.lineTo(W*.83,H*.5+110);ctx.stroke();ctx.setLineDash([]);
-for(const p of state.particles){ctx.beginPath();ctx.fillStyle='hsla('+p.h+',90%,68%,.92)';ctx.shadowBlur=9;ctx.shadowColor='hsla('+p.h+',90%,65%,.5)';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.shadowBlur=0;
-for(const b of state.bursts){ctx.beginPath();ctx.strokeStyle='rgba(111,228,226,'+(1-b.life/.7)+')';ctx.lineWidth=3;ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.stroke()}
-if(state.pointer&&state.drag){ctx.beginPath();ctx.strokeStyle=state.tool==='attract'?'#6be9df':'#ffb86b';ctx.lineWidth=1.5;ctx.setLineDash([6,6]);ctx.arc(state.pointer.x,state.pointer.y,190,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.fillStyle=state.tool==='attract'?'#6be9df':'#ffb86b';ctx.globalAlpha=.12;ctx.arc(state.pointer.x,state.pointer.y,190,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
-if(state.paused){ctx.fillStyle='#07101b99';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.textAlign='center';ctx.fillText('PAUSED',W/2,H/2)}
-}
-function loop(now){if(!state.running)return;const dt=Math.min((now-state.last)/1000,.04);state.last=now;update(dt);draw();if(state.running)requestAnimationFrame(loop)}
-function key(e){if(e.code==='Space'){e.preventDefault();pulse()}if(e.key.toLowerCase()==='p'&&state.running){state.paused=!state.paused;if(!state.paused){state.last=performance.now();requestAnimationFrame(loop)}else draw()}if(e.key.toLowerCase()==='r')start()}
-window.addEventListener('keydown',key);$('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',start);
-new ResizeObserver(resize).observe(canvas);resize();draw();updateUI();
+collideParticles();for(const b of S.bursts){b.life+=dt;b.r+=(b.max-b.r)*dt*5}S.bursts=S.bursts.filter(b=>b.life<.7);if(performance.now()/1000>S.comboUntil)S.combo=1;updateUI()}
+function draw(){ctx.clearRect(0,0,W,H);const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c1c2e');bg.addColorStop(1,'#07111e');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ctx.strokeStyle='#172d42';ctx.lineWidth=1;for(let x=0;x<W;x+=42){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=42){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ctx.save();for(const o of S.obstacles){ctx.fillStyle='#26384e';ctx.strokeStyle='#536d88';ctx.lineWidth=1.2;ctx.fillRect(o.x,o.y,o.w,o.h);ctx.strokeRect(o.x,o.y,o.w,o.h);ctx.fillStyle='#8ba0b8';ctx.font='8px system-ui';ctx.fillText('BAFFLE',o.x+4,o.y+12)}ctx.restore();
+const gx=W*.83,gy=H*.5;ctx.fillStyle='#12323b';ctx.fillRect(gx,gy-86,W-gx,172);ctx.strokeStyle='#60e5dc';ctx.lineWidth=2;ctx.strokeRect(gx,gy-86,W-gx,172);ctx.fillStyle='#70eee4';ctx.textAlign='center';ctx.font='bold 11px system-ui';ctx.fillText('REACTOR',gx+(W-gx)/2,gy-7);ctx.font='9px system-ui';ctx.fillText('PROCESS ZONE',gx+(W-gx)/2,gy+11);
+ctx.setLineDash([5,8]);ctx.strokeStyle='#46627c';ctx.beginPath();ctx.moveTo(gx,gy-112);ctx.lineTo(gx,gy+112);ctx.stroke();ctx.setLineDash([]);
+for(const p of S.particles){ctx.beginPath();ctx.fillStyle='hsla('+p.h+',90%,'+(p.type==='heavy'?'65%':'70%')+',.94)';ctx.shadowBlur=p.type==='heavy'?11:6;ctx.shadowColor='hsla('+p.h+',90%,65%,.45)';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.shadowBlur=0;
+for(const b of S.bursts){ctx.beginPath();ctx.strokeStyle='rgba(111,228,226,'+(1-b.life/.7)+')';ctx.lineWidth=3;ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.stroke()}
+if(S.pointer&&S.drag){ctx.beginPath();ctx.strokeStyle=S.tool==='attract'?'#65e7df':'#ffbd72';ctx.lineWidth=1.5;ctx.setLineDash([6,6]);ctx.arc(S.pointer.x,S.pointer.y,S.fieldRadius,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.fillStyle=S.tool==='attract'?'#65e7df':'#ffbd72';ctx.globalAlpha=.08;ctx.arc(S.pointer.x,S.pointer.y,S.fieldRadius,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
+if(S.paused){ctx.fillStyle='#07101b99';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('PAUSED',W/2,H/2)}}
+function loop(now){if(!S.running)return;const dt=Math.min((now-S.last)/1000,.033);S.last=now;update(dt);draw();if(S.running)raf=requestAnimationFrame(loop)}
+function pause(){if(!S.running)return;S.paused=true;S.running=false;show('pauseOverlay');draw()}
+function resume(){hide('pauseOverlay');S.paused=false;S.running=true;S.last=performance.now();raf=requestAnimationFrame(loop)}
+function key(e){if(e.code==='Space'){e.preventDefault();pulse()}if(e.key.toLowerCase()==='p'){if(S.running)pause();else if(S.paused)resume()}if(e.key.toLowerCase()==='r')start()}
+window.addEventListener('keydown',key);$('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',start);$('resumeBtn').addEventListener('click',resume);
+$('soundBtn').addEventListener('click',()=>{S.sound=!S.sound;$('soundBtn').textContent=S.sound?'효과음 끄기':'효과음 켜기';$('soundBtn').setAttribute('aria-pressed',String(S.sound));tone(600,.07)});
+new ResizeObserver(resize).observe(canvas);resize();reset();show('start');draw();
 })();
 </script>
-</body>
-</html>
+</body></html>

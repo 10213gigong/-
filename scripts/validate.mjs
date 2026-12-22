@@ -16,7 +16,7 @@ if (duplicates.length) {
 }
 
 const requiredChecks = [
-  ['gentle passive drift', 'p.vx+=dx*.000008*dt*60/p.mass'],
+  ['gentle passive drift', 'p.vx+=dx*.0000012*dt*60/p.mass'],
   ['obstacle escape resolution', 'if(d2<.0001)'],
   ['run-wide scoring', 'S.runScore+=S.combo'],
   ['run-wide high score', 'if(S.runScore>S.high)'],

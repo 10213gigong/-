@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);ba
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="mark">S</div><div><strong>SWARM SHIFT</strong><small>FIELD CONTROL LAB / BUILD 0.2</small></div></div><div class="top-right"><span class="status">군집 물리 · 연쇄 처리 · 단계형 미션</span><button id="soundBtn" aria-pressed="false">효과음 켜기</button></div></header>
+<header class="top"><div class="brand"><div class="mark">S</div><div><strong>SWARM SHIFT</strong><small>FIELD CONTROL LAB / BUILD 0.3</small></div></div><div class="top-right"><span class="status">군집 물리 · 연쇄 처리 · 단계형 미션</span><button id="soundBtn" aria-pressed="false">효과음 켜기</button></div></header>
 <main class="layout">
 <section class="stage">
 <canvas id="game" aria-label="입자 군집을 조작하는 게임 화면"></canvas>
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);ba
 <aside class="side">
 <div class="card"><h2>MISSION CONTROL</h2><div class="objective" id="mission">입자를 오른쪽 반응 구역으로 유도하세요. 목표량을 채우면 다음 구간이 열립니다.</div><div class="bar"><i id="progress"></i></div><div class="rowline"><span>최고 기록</span><b id="best">0</b></div><div class="rowline" style="margin-top:7px"><span>실험 구간</span><b id="stageNum">1 / 3</b></div></div>
 <div class="card"><h2>FIELD TOOLS</h2><div class="tools"><button class="active" data-tool="attract">끌어당김</button><button data-tool="repel">밀어내기</button></div><p class="note">필드를 누른 채 움직이세요. 에너지는 사용하지 않을 때 회복됩니다.</p></div>
-<div class="card"><h2>CONTROLS</h2><div class="controls"><div class="rowline"><span>충격파</span><span class="key">SPACE</span></div><div class="rowline"><span>일시 정지</span><span class="key">P</span></div><div class="rowline"><span>재시작</span><span class="key">R</span></div><div class="rowline"><span>필드 전환</span><span class="key">화면 버튼</span></div></div></div>
+<div class="card"><h2>CONTROLS</h2><div class="controls"><div class="rowline"><span>포인터 위치에 충격파</span><span class="key">SPACE</span></div><div class="rowline"><span>일시 정지</span><span class="key">P</span></div><div class="rowline"><span>재시작</span><span class="key">R</span></div><div class="rowline"><span>필드 전환</span><span class="key">화면 버튼</span></div></div></div>
 <div class="card"><h2>FIELD UPGRADES</h2><div class="upgrade-list">
 <button data-up="field"><b>자기장 코일</b><small>필드 성능 강화 · 비용 1 크레딧</small></button>
 <button data-up="battery"><b>고밀도 전지</b><small>에너지 용량 강화 · 비용 1 크레딧</small></button>
@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);ba
 </div><p class="note" id="credits">개선 크레딧: 0 · 구간 통과 시 획득</p></div>
 </aside>
 </main>
-<footer class="footer"><span>SWARM SHIFT · PROTOTYPE 0.2</span><span>흐름을 읽고, 힘을 배치하고, 연쇄를 만드세요.</span></footer>
+<footer class="footer"><span>SWARM SHIFT · PROTOTYPE 0.3</span><span>흐름을 읽고, 힘을 배치하고, 연쇄를 만드세요.</span></footer>
 </div>
 <script>
 (()=>{
@@ -83,14 +83,14 @@ function chooseUpgrade(kind){if(kind==='field'){S.fieldPower*=1.22;S.fieldRadius
 function buyUpgrade(kind){if(!S.running||S.credits<1)return;S.credits--;if(kind==='field'){S.fieldPower*=1.15;S.fieldRadius*=1.06}else if(kind==='battery'){S.maxEnergy+=20;S.energy=Math.min(S.maxEnergy,S.energy+30);S.regen+=.7}else if(kind==='pulse')S.pulsePower*=1.2;updateUI();tone(520,.07)}
 function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 canvas.addEventListener('pointerdown',e=>{if(!S.running||S.paused)return;if(e.button===2){S.tool='repel';syncTool()}canvas.setPointerCapture(e.pointerId);S.drag=true;S.pointer=point(e)});
-canvas.addEventListener('pointermove',e=>{if(S.drag)S.pointer=point(e)});
-function release(){S.drag=false;S.pointer=null}
-canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointermove',e=>{S.pointer=point(e)});
+function release(){S.drag=false}
+canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('pointerleave',()=>{if(!S.drag)S.pointer=null});canvas.addEventListener('contextmenu',e=>e.preventDefault());
 function syncTool(){document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===S.tool));ui.hint.textContent=S.tool==='attract'?'끌어당김: 좌클릭 또는 터치로 필드를 그리세요.':'밀어내기: 좌클릭 또는 터치로 필드를 그리세요.'}
 document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{S.tool=b.dataset.tool;syncTool()}));
 document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>chooseUpgrade(b.dataset.choice)));
 document.querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click',()=>buyUpgrade(b.dataset.up)));
-function pulse(){if(!S.running||S.paused||S.energy<28)return;S.energy-=28;const x=W*.48,y=H*.5,r=190*S.pulsePower;S.bursts.push({x,y,r:5,max:r,life:0});for(const p of S.particles){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;if(d<r){const f=(1-d/r)*7*S.pulsePower/p.mass;p.vx+=dx/d*f;p.vy+=dy/d*f}}tone(180,.2)}
+function pulse(){if(!S.running||S.paused||S.energy<28)return;S.energy-=28;const x=S.pointer?.x??W*.48,y=S.pointer?.y??H*.5,r=190*S.pulsePower;S.bursts.push({x,y,r:5,max:r,life:0});for(const p of S.particles){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;if(d<r){const f=(1-d/r)*7*S.pulsePower/p.mass;p.vx+=dx/d*f;p.vy+=dy/d*f}}tone(180,.2)}
 function obstacleCollision(p,o){const nx=clamp(p.x,o.x,o.x+o.w),ny=clamp(p.y,o.y,o.y+o.h),dx=p.x-nx,dy=p.y-ny,d2=dx*dx+dy*dy;if(d2<p.r*p.r){const d=Math.sqrt(d2)||.001,over=p.r-d;p.x+=dx/d*over;p.y+=dy/d*over;const dot=p.vx*dx/d+p.vy*dy/d;if(dot<0){p.vx-=1.55*dot*dx/d;p.vy-=1.55*dot*dy/d}}}
 function collideParticles(){const cell=13,grid=new Map();for(let i=0;i<S.particles.length;i++){const p=S.particles[i],cx=Math.floor(p.x/cell),cy=Math.floor(p.y/cell),k=cx+','+cy;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i)}
 for(let i=0;i<S.particles.length;i++){const a=S.particles[i],cx=Math.floor(a.x/cell),cy=Math.floor(a.y/cell);for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const list=grid.get((cx+ox)+','+(cy+oy));if(!list)continue;for(const j of list){if(j<=i)continue;const b=S.particles[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy,min=a.r+b.r;if(d2>0&&d2<min*min){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,over=(min-d)*.5,invA=1/a.mass,invB=1/b.mass,sum=invA+invB;a.x-=nx*over*invA/sum*2;a.y-=ny*over*invA/sum*2;b.x+=nx*over*invB/sum*2;b.y+=ny*over*invB/sum*2;const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){const impulse=-(1.12)*rel/sum;a.vx-=impulse*invA*nx;a.vy-=impulse*invA*ny;b.vx+=impulse*invB*nx;b.vy+=impulse*invB*ny}}}}}}
@@ -99,7 +99,7 @@ function update(dt){if(!S.running||S.paused)return;S.time-=dt;if(S.time<=0){S.ti
 S.energy=Math.min(S.maxEnergy,S.energy+dt*S.regen);
 S.spawn+=dt*(15+S.stage*3);while(S.spawn>=1&&S.particles.length<720){S.spawn--;const roll=Math.random();addParticle(rand(5,24),rand(75,H-18),S.stage===2?(roll<.18?'heavy':roll<.44?'light':'normal'):'normal')}
 if(S.drag&&S.pointer&&S.energy>0){S.energy=Math.max(0,S.energy-dt*14);for(const p of S.particles){const dx=S.pointer.x-p.x,dy=S.pointer.y-p.y,d2=dx*dx+dy*dy;if(d2<S.fieldRadius*S.fieldRadius&&d2>1){const d=Math.sqrt(d2),f=(1-d/S.fieldRadius)*S.fieldPower*(S.tool==='attract'?1:-1)*dt*115/p.mass;p.vx+=dx/d*f;p.vy+=dy/d*f}}}
-for(let i=S.particles.length-1;i>=0;i--){const p=S.particles[i];p.life+=dt;const dx=W*.86-p.x,dy=H*.5-p.y;p.vx+=dx*.00043*dt*60/p.mass;p.vy+=dy*.00034*dt*60/p.mass;p.vx+=Math.sin(p.y*.022+p.life*1.7)*.012/p.mass;p.vy+=Math.cos(p.x*.016+p.life)*.012/p.mass;p.vx*=.994;p.vy*=.994;p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;
+for(let i=S.particles.length-1;i>=0;i--){const p=S.particles[i];p.life+=dt;const dx=W*.86-p.x,dy=H*.5-p.y;p.vx+=dx*.00043*dt*60/p.mass;p.vy+=dy*.00034*dt*60/p.mass;p.vx+=Math.sin(p.y*.022+p.life*1.7)*.012/p.mass;p.vy+=Math.cos(p.x*.016+p.life)*.012/p.mass;p.vx*=.994;p.vy*=.994;const speed=Math.hypot(p.vx,p.vy);if(speed>5.2){p.vx=p.vx/speed*5.2;p.vy=p.vy/speed*5.2}p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;
 if(p.y<65){p.y=65;p.vy=Math.abs(p.vy)*.65}if(p.y>H-10){p.y=H-10;p.vy=-Math.abs(p.vy)*.65}
 for(const o of S.obstacles)obstacleCollision(p,o);
 if(p.x>W*.83&&Math.abs(p.y-H*.5)<84){S.particles.splice(i,1);processed();if(!S.running)return}

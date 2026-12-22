@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4 — Core gameplay and physics corrections
+- Reduced passive reactor drift so field placement has a meaningful role in moving the swarm.
+- Fixed particles trapped inside obstacle rectangles by resolving them toward the nearest face.
+- Added run-wide cumulative scoring; the best record now tracks the full run rather than a single stage.
+- Scaled particle, burst, and pointer coordinates when the canvas is resized.
+
 ## 0.3 — Control refinement
 - Added a velocity ceiling to reduce runaway particle acceleration under sustained field input.
 - Changed the pulse ability to detonate at the current pointer position, with a center-screen fallback.

@@ -34,5 +34,8 @@
 - 외부 라이브러리·서버·API 불필요
 - 최고 기록은 브라우저 localStorage에 저장
 
+## GitHub Pages 설정
+저장소에서 최초 1회 설정이 필요합니다: **Settings → Pages → Build and deployment → Source → GitHub Actions**. 현재 워크플로는 일반 `GITHUB_TOKEN`으로 Pages 사이트를 자동 생성하지 않습니다. 이 설정이 완료되지 않으면 `Configure Pages` 단계에서 배포가 중단됩니다.
+
 ## 개발 상태
 현재는 핵심 조작과 반복 플레이 구조를 검증하는 브라우저 프로토타입입니다. 정식 출시 전에는 난이도·물리 밸런스·성능·접근성·컨트롤러 지원·세이브 시스템·사운드 디자인·Steam 데모를 별도로 검증해야 합니다.

@@ -23,7 +23,9 @@ const requiredChecks = [
   ['resize coordinate scaling', 'const sx=W/oldW,sy=H/oldH'],
   ['aimed pulse fallback', 'S.pointer?.x??W*.48'],
   ['damped particle collision response', 'const impulse=-(.55)*rel/sum'],
-  ['swept field control', 'const t=len2>1?clamp(((p.x-a.x)*sx+(p.y-a.y)*sy)/len2,0,1):1']
+  ['swept field control', 'const t=len2>1?clamp(((p.x-a.x)*sx+(p.y-a.y)*sy)/len2,0,1):1'],
+  ['single active pointer ownership', 'e.pointerId!==S.activePointerId'],
+  ['pointer release ownership', 'e.pointerId!==S.activePointerId)return;S.drag=false;S.activePointerId=null']
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

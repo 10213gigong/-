@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7 — Field stroke feedback
+- Added a visible trail for the swept field path while dragging.
+- Added a live counter for particles currently inside the field influence radius.
+- Bounded trail history and cleared it on pointer release/cancel.
+
+## 0.6 — Swept field control
+- Applied field force along the complete pointer movement segment so fast drags do not leave gaps.
+
 ## 0.5 — Collision stability
 - Reduced particle collision restitution from 1.12 to 0.55 to prevent super-elastic energy gain and reduce unstable bouncing.
 - Added a static validation invariant for the collision damping coefficient.

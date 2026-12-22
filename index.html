@@ -91,7 +91,9 @@ function release(){S.drag=false;S.prevPointer=null;S.fieldTrail=[]}
 canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);canvas.addEventListener('pointerleave',()=>{if(!S.drag)S.pointer=null});canvas.addEventListener('contextmenu',e=>e.preventDefault());
 function syncTuning(){ui.powerValue.textContent=S.fieldPower.toFixed(2)+'×';ui.radiusValue.textContent=Math.round(S.fieldRadius)+' px';$('powerControl').value=String(S.fieldPower);$('radiusControl').value=String(S.fieldRadius)}
 function syncTool(){document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===S.tool));ui.hint.textContent=S.tool==='attract'?'끌어당김: 좌클릭 또는 터치로 필드를 그리세요.':'밀어내기: 좌클릭 또는 터치로 필드를 그리세요.'}
-document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{S.tool=b.dataset.tool;syncTool()}));\n$('powerControl').addEventListener('input',e=>{S.fieldPower=Number(e.target.value);syncTuning()});\n$('radiusControl').addEventListener('input',e=>{S.fieldRadius=Number(e.target.value);syncTuning()});
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{S.tool=b.dataset.tool;syncTool()}));
+$('powerControl').addEventListener('input',e=>{S.fieldPower=Number(e.target.value);syncTuning()});
+$('radiusControl').addEventListener('input',e=>{S.fieldRadius=Number(e.target.value);syncTuning()});
 document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>chooseUpgrade(b.dataset.choice)));
 document.querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click',()=>buyUpgrade(b.dataset.up)));
 function pulse(){if(!S.running||S.paused||S.energy<28)return;S.energy-=28;const x=S.pointer?.x??W*.48,y=S.pointer?.y??H*.5,r=190*S.pulsePower;S.bursts.push({x,y,r:5,max:r,life:0});for(const p of S.particles){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;if(d<r){const f=(1-d/r)*7*S.pulsePower/p.mass;p.vx+=dx/d*f;p.vy+=dy/d*f}}tone(180,.2)}

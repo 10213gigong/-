@@ -21,7 +21,8 @@ const requiredChecks = [
   ['run-wide scoring', 'S.runScore+=S.combo'],
   ['run-wide high score', 'if(S.runScore>S.high)'],
   ['resize coordinate scaling', 'const sx=W/oldW,sy=H/oldH'],
-  ['aimed pulse fallback', 'S.pointer?.x??W*.48']
+  ['aimed pulse fallback', 'S.pointer?.x??W*.48'],
+  ['damped particle collision response', 'const impulse=-(.55)*rel/sum']
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5 — Collision stability
+- Reduced particle collision restitution from 1.12 to 0.55 to prevent super-elastic energy gain and reduce unstable bouncing.
+- Added a static validation invariant for the collision damping coefficient.
+
 ## 0.4 — Core gameplay and physics corrections
 - Reduced passive reactor drift to a subtle conveyor so field placement is necessary to meet stage targets on time.
 - Fixed particles trapped inside obstacle rectangles by resolving them toward the nearest face.

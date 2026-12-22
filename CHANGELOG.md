@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3 — Control refinement
+- Added a velocity ceiling to reduce runaway particle acceleration under sustained field input.
+- Changed the pulse ability to detonate at the current pointer position, with a center-screen fallback.
+- Updated pointer tracking so pulse aiming works without holding the mouse button.
+
 ## 0.2 — Swarm physics update
 - Added spatial-hash neighbor lookup and approximate particle-to-particle collision response.
 - Added heavy and light particle classes with different mass and field response.

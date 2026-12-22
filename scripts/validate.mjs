@@ -15,10 +15,24 @@ if (duplicates.length) {
   throw new Error('Duplicate HTML id values: ' + [...new Set(duplicates)].join(', '));
 }
 
+const requiredChecks = [
+  ['gentle passive drift', 'p.vx+=dx*.000008*dt*60/p.mass'],
+  ['obstacle escape resolution', 'if(d2<.0001)'],
+  ['run-wide scoring', 'S.runScore+=S.combo'],
+  ['run-wide high score', 'if(S.runScore>S.high)'],
+  ['resize coordinate scaling', 'const sx=W/oldW,sy=H/oldH'],
+  ['aimed pulse fallback', 'S.pointer?.x??W*.48']
+];
+for (const [label, snippet] of requiredChecks) {
+  if (!html.includes(snippet)) {
+    throw new Error('Missing gameplay invariant: ' + label);
+  }
+}
+
 const tempFile = join(tmpdir(), 'swarm-shift-' + process.pid + '.js');
 writeFileSync(tempFile, scripts[0][1]);
 const result = spawnSync(process.execPath, ['--check', tempFile], { stdio: 'inherit' });
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status ?? 1);
 
-console.log('Validation passed: inline JavaScript syntax is valid; ' + ids.length + ' unique HTML ids found.');
+console.log('Validation passed: JavaScript syntax, ' + ids.length + ' unique HTML ids, and ' + requiredChecks.length + ' gameplay invariants.');

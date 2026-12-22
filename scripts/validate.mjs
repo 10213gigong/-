@@ -25,7 +25,10 @@ const requiredChecks = [
   ['damped particle collision response', 'const impulse=-(.55)*rel/sum'],
   ['swept field control', 'const t=len2>1?clamp(((p.x-a.x)*sx+(p.y-a.y)*sy)/len2,0,1):1'],
   ['single active pointer ownership', 'e.pointerId!==S.activePointerId'],
-  ['pointer release ownership', 'e.pointerId!==S.activePointerId)return;S.drag=false;S.activePointerId=null']
+  ['pointer release ownership', 'e.pointerId!==S.activePointerId)return;S.drag=false;S.activePointerId=null'],
+  ['1000 particle stress ceiling', 'S.particles.length<1000'],
+  ['performance overlay toggle', "e.code==='F3'"],
+  ['raw frame-time sampling', 'S.frameMs*.9+rawMs*.1']
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

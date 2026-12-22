@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8 — Field calibration
+- Added independent field-strength (0.50×–2.00×) and influence-radius (80–240px) controls.
+- Kept energy drain constant while field strength changes.
+- Limited force application to the remaining active-energy time when energy is depleted mid-frame.
+- Cleared drag trails when pointer capture is lost and scaled drag coordinates on resize.
+
 ## 0.7 — Field stroke feedback
 - Added a visible trail for the swept field path while dragging.
 - Added a live counter for particles currently inside the field influence radius.

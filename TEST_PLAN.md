@@ -1,5 +1,11 @@
 # SWARM SHIFT — 수동 테스트 체크리스트
 
+## 배포 및 자동 검사
+- [ ] 저장소 Settings → Pages에서 Source가 GitHub Actions로 설정되어 있다.
+- [ ] Actions의 Validate game source 단계가 통과한다.
+- [ ] Pages artifact에 게임 배포용 index.html만 포함된다.
+- [ ] Deploy 단계가 성공하고 실제 Pages 주소에서 게임이 열린다.
+
 ## 실행 및 기본 조작
 - [ ] GitHub Pages에서 첫 화면이 표시된다.
 - [ ] 시작 버튼을 누르면 입자가 생성되고 시간이 흐른다.

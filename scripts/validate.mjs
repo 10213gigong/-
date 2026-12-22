@@ -28,7 +28,9 @@ const requiredChecks = [
   ['pointer release ownership', 'e.pointerId!==S.activePointerId)return;S.drag=false;S.activePointerId=null'],
   ['1000 particle stress ceiling', 'S.particles.length<1000'],
   ['performance overlay toggle', "e.code==='F3'"],
-  ['raw frame-time sampling', 'S.frameMs*.9+rawMs*.1']
+  ['raw frame-time sampling', 'S.frameMs*.9+rawMs*.1'],
+  ['repeatable particle load presets', 'const levels=[200,400,700,1000]'],
+  ['load test keyboard shortcut', "e.code==='F4'" ]
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

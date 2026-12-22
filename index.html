@@ -101,7 +101,7 @@ function update(dt){if(!S.running||S.paused)return;S.time-=dt;if(S.time<=0){S.ti
 S.energy=Math.min(S.maxEnergy,S.energy+dt*S.regen);
 S.spawn+=dt*(15+S.stage*3);while(S.spawn>=1&&S.particles.length<720){S.spawn--;const roll=Math.random();addParticle(rand(5,24),rand(75,H-18),S.stage===2?(roll<.18?'heavy':roll<.44?'light':'normal'):'normal')}
 if(S.drag&&S.pointer&&S.energy>0){S.energy=Math.max(0,S.energy-dt*14);for(const p of S.particles){const dx=S.pointer.x-p.x,dy=S.pointer.y-p.y,d2=dx*dx+dy*dy;if(d2<S.fieldRadius*S.fieldRadius&&d2>1){const d=Math.sqrt(d2),f=(1-d/S.fieldRadius)*S.fieldPower*(S.tool==='attract'?1:-1)*dt*115/p.mass;p.vx+=dx/d*f;p.vy+=dy/d*f}}}
-for(let i=S.particles.length-1;i>=0;i--){const p=S.particles[i];p.life+=dt;const dx=W*.86-p.x,dy=H*.5-p.y;p.vx+=dx*.000008*dt*60/p.mass;p.vy+=dy*.000006*dt*60/p.mass;p.vx+=Math.sin(p.y*.022+p.life*1.7)*.012/p.mass;p.vy+=Math.cos(p.x*.016+p.life)*.012/p.mass;p.vx*=.994;p.vy*=.994;const speed=Math.hypot(p.vx,p.vy);if(speed>5.2){p.vx=p.vx/speed*5.2;p.vy=p.vy/speed*5.2}p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;
+for(let i=S.particles.length-1;i>=0;i--){const p=S.particles[i];p.life+=dt;const dx=W*.86-p.x,dy=H*.5-p.y;p.vx+=dx*.0000012*dt*60/p.mass;p.vy+=dy*.0000008*dt*60/p.mass;p.vx+=Math.sin(p.y*.022+p.life*1.7)*.012/p.mass;p.vy+=Math.cos(p.x*.016+p.life)*.012/p.mass;p.vx*=.994;p.vy*=.994;const speed=Math.hypot(p.vx,p.vy);if(speed>5.2){p.vx=p.vx/speed*5.2;p.vy=p.vy/speed*5.2}p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;
 if(p.y<65){p.y=65;p.vy=Math.abs(p.vy)*.65}if(p.y>H-10){p.y=H-10;p.vy=-Math.abs(p.vy)*.65}
 for(const o of S.obstacles)obstacleCollision(p,o);
 if(p.x>W*.83&&Math.abs(p.y-H*.5)<84){S.particles.splice(i,1);processed();if(!S.running)return}

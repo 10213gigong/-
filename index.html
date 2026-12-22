@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);ba
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="mark">S</div><div><strong>SWARM SHIFT</strong><small>FIELD CONTROL LAB / BUILD 0.4</small></div></div><div class="top-right"><span class="status">군집 물리 · 연쇄 처리 · 단계형 미션</span><button id="soundBtn" aria-pressed="false">효과음 켜기</button></div></header>
+<header class="top"><div class="brand"><div class="mark">S</div><div><strong>SWARM SHIFT</strong><small>FIELD CONTROL LAB / BUILD 0.5</small></div></div><div class="top-right"><span class="status">군집 물리 · 연쇄 처리 · 단계형 미션</span><button id="soundBtn" aria-pressed="false">효과음 켜기</button></div></header>
 <main class="layout">
 <section class="stage">
 <canvas id="game" aria-label="입자 군집을 조작하는 게임 화면"></canvas>
@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);ba
 </div><p class="note" id="credits">개선 크레딧: 0 · 구간 통과 시 획득</p></div>
 </aside>
 </main>
-<footer class="footer"><span>SWARM SHIFT · PROTOTYPE 0.4</span><span>흐름을 읽고, 힘을 배치하고, 연쇄를 만드세요.</span></footer>
+<footer class="footer"><span>SWARM SHIFT · PROTOTYPE 0.5</span><span>흐름을 읽고, 힘을 배치하고, 연쇄를 만드세요.</span></footer>
 </div>
 <script>
 (()=>{
@@ -95,7 +95,7 @@ document.querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click',()=
 function pulse(){if(!S.running||S.paused||S.energy<28)return;S.energy-=28;const x=S.pointer?.x??W*.48,y=S.pointer?.y??H*.5,r=190*S.pulsePower;S.bursts.push({x,y,r:5,max:r,life:0});for(const p of S.particles){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;if(d<r){const f=(1-d/r)*7*S.pulsePower/p.mass;p.vx+=dx/d*f;p.vy+=dy/d*f}}tone(180,.2)}
 function obstacleCollision(p,o){const nx=clamp(p.x,o.x,o.x+o.w),ny=clamp(p.y,o.y,o.y+o.h),dx=p.x-nx,dy=p.y-ny,d2=dx*dx+dy*dy;if(d2<p.r*p.r){let nxn,nyn,over;if(d2<.0001){const edges=[{d:p.x-o.x,x:-1,y:0},{d:o.x+o.w-p.x,x:1,y:0},{d:p.y-o.y,x:0,y:-1},{d:o.y+o.h-p.y,x:0,y:1}].sort((a,b)=>a.d-b.d),edge=edges[0];nxn=edge.x;nyn=edge.y;over=p.r+edge.d}else{const d=Math.sqrt(d2);nxn=dx/d;nyn=dy/d;over=p.r-d}p.x+=nxn*over;p.y+=nyn*over;const dot=p.vx*nxn+p.vy*nyn;if(dot<0){p.vx-=1.55*dot*nxn;p.vy-=1.55*dot*nyn}}}
 function collideParticles(){const cell=13,grid=new Map();for(let i=0;i<S.particles.length;i++){const p=S.particles[i],cx=Math.floor(p.x/cell),cy=Math.floor(p.y/cell),k=cx+','+cy;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i)}
-for(let i=0;i<S.particles.length;i++){const a=S.particles[i],cx=Math.floor(a.x/cell),cy=Math.floor(a.y/cell);for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const list=grid.get((cx+ox)+','+(cy+oy));if(!list)continue;for(const j of list){if(j<=i)continue;const b=S.particles[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy,min=a.r+b.r;if(d2>0&&d2<min*min){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,over=(min-d)*.5,invA=1/a.mass,invB=1/b.mass,sum=invA+invB;a.x-=nx*over*invA/sum*2;a.y-=ny*over*invA/sum*2;b.x+=nx*over*invB/sum*2;b.y+=ny*over*invB/sum*2;const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){const impulse=-(1.12)*rel/sum;a.vx-=impulse*invA*nx;a.vy-=impulse*invA*ny;b.vx+=impulse*invB*nx;b.vy+=impulse*invB*ny}}}}}}
+for(let i=0;i<S.particles.length;i++){const a=S.particles[i],cx=Math.floor(a.x/cell),cy=Math.floor(a.y/cell);for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const list=grid.get((cx+ox)+','+(cy+oy));if(!list)continue;for(const j of list){if(j<=i)continue;const b=S.particles[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy,min=a.r+b.r;if(d2>0&&d2<min*min){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,over=(min-d)*.5,invA=1/a.mass,invB=1/b.mass,sum=invA+invB;a.x-=nx*over*invA/sum*2;a.y-=ny*over*invA/sum*2;b.x+=nx*over*invB/sum*2;b.y+=ny*over*invB/sum*2;const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){const impulse=-(.55)*rel/sum;a.vx-=impulse*invA*nx;a.vy-=impulse*invA*ny;b.vx+=impulse*invB*nx;b.vy+=impulse*invB*ny}}}}}}
 function processed(){const now=performance.now()/1000;if(now-S.lastHit<1.35)S.combo=Math.min(8,S.combo+1);else S.combo=1;S.lastHit=now;S.comboUntil=now+1.35;S.score+=S.combo;S.runScore+=S.combo;tone(420+S.combo*55,.045);if(S.score>=S.target){stageClear()}}
 function update(dt){if(!S.running||S.paused)return;S.time-=dt;if(S.time<=0){S.time=0;finishRun(false);return}
 S.energy=Math.min(S.maxEnergy,S.energy+dt*S.regen);

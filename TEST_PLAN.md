@@ -68,3 +68,14 @@
 
 ## 알려진 검증 한계
 이 체크리스트는 테스트 항목이며, 체크 표시가 없는 항목은 실제 기기에서 검증된 것으로 간주하지 않는다. 현재 프로토타입은 브라우저 자동 테스트와 Steam 빌드 검증을 거치지 않았다.
+
+
+## 0.8 Field calibration
+- [ ] Field strength slider responds across 0.50×–2.00×.
+- [ ] Influence radius slider responds across 80–240px.
+- [ ] Strength and radius change independently.
+- [ ] Energy drain remains constant when strength changes.
+- [ ] Force application stops at the exact remaining energy duration when energy reaches zero.
+- [ ] R resets both values and their slider positions.
+- [ ] pointerup, pointercancel, and lostpointercapture clear the trail.
+- [ ] Resizing during a drag keeps pointer and trail coordinates aligned.

@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.4 — Core gameplay and physics corrections
-- Reduced passive reactor drift so field placement has a meaningful role in moving the swarm.
+- Reduced passive reactor drift to a subtle conveyor so field placement is necessary to meet stage targets on time.
 - Fixed particles trapped inside obstacle rectangles by resolving them toward the nearest face.
 - Added run-wide cumulative scoring; the best record now tracks the full run rather than a single stage.
 - Scaled particle, burst, and pointer coordinates when the canvas is resized.

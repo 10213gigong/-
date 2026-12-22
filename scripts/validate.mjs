@@ -32,7 +32,8 @@ const requiredChecks = [
   ['repeatable particle load presets', 'const levels=[200,400,700,1000]'],
   ['load test keyboard shortcut', "e.code==='F4'" ],
   ['cached static background rendering', 'ctx.drawImage(bgCanvas,0,0,W,H)'],
-  ['numeric spatial hash keys', 'const cell=13,cols=Math.ceil(W/cell)+2,grid=new Map()'],
+  ['numeric spatial hash keys', 'const cell=13,cols=Math.ceil(W/cell)+2,grid=collisionGrid'],
+  ['reusable collision grid buckets', 'for(const k of collisionActiveKeys)grid.get(k).length=0'],
   ['precomputed particle render colors', 'ctx.fillStyle=p.color'],
   ['static background rebuild on stage changes', 'rebuildBackground();seed(190+index*35)']
 ];

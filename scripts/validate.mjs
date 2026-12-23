@@ -60,7 +60,11 @@ const requiredChecks = [
   ['achievement archive', "$('achievementList').textContent"],
   ['moving boss gate at key stages', '(index===3||index===7)'],
   ['boss gate particle collision', 'obstacleCollision(p,top);obstacleCollision(p,bottom)'],
-  ['boss gate visual rendering', 'if(S.bossGate){const g=S.bossGate;ctx.save()']
+  ['boss gate visual rendering', 'if(S.bossGate){const g=S.bossGate;ctx.save()'],
+  ['safe profile integer normalization', 'const safeInt=(value,min,max,fallback)=>'],
+  ['storage failure resilience', 'function saveProfile(){try{localStorage.setItem(profileKey,JSON.stringify(profile))}catch(e){}}'],
+  ['pilot unlock text restoration', 'small.textContent=unlocked?small.dataset.baseText'],
+  ['guardian completion unlock rule', "id==='guardian'?'캠페인 완주 시 해금'"]
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

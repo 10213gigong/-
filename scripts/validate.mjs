@@ -49,7 +49,8 @@ const requiredChecks = [
   ['navigator active skill', "S.skillMode==='navigator'?1.8:1"],
   ['guardian energy shield', "S.skillMode==='guardian'?.35:1"],
   ['collector vacuum skill', "S.skillMode==='collector'&&S.pointer"],
-  ['pilot skill status display', "$('skillStatus').textContent"]
+  ['pilot skill status display', "$('skillStatus').textContent"],
+  ['touch pilot skill control', "$('skillBtn').addEventListener('click',activatePilotSkill)"]
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

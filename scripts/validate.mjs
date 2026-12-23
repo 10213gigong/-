@@ -85,7 +85,7 @@ const requiredChecks = [
   ['chain reaction particle pull', 'const force=(1-d/radius)*(tier===1?5.5:8.5)/p.mass'],
   ['chain bonus score and energy reward', 'S.energy=Math.min(S.maxEnergy,S.energy+(tier===1?7:14))'],
   ['chain reaction visual callout', "text:tier===1?'CHAIN x4  +12':'OVERDRIVE x8  +28'"],
-  ['combo tier reset after timeout', 'S.chainTier=0}updateUI()'],
+  ['combo tier reset after timeout', 'if(performance.now()/1000>S.comboUntil){S.combo=1;S.chainTier=0}'],
   ['chain reward HUD indicator', "$('chainStatus').textContent"],
 ];
 for (const [label, snippet] of requiredChecks) {

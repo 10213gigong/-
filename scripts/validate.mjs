@@ -71,11 +71,11 @@ const requiredChecks = [
   ['touch-accessible pulse action', "$('pulseBtn').addEventListener('click',pulse)"],
   ['touch-accessible pause action', "$('pauseBtn').addEventListener('click',pause)"],
   ['full initial permanent battery energy', 'S.maxEnergy=100+profile.levels.capacitor*10;S.energy=S.maxEnergy;'],
-];
   ['cooldown disables pilot skill control', "$('skillBtn').disabled=!S.running||S.paused||skillLeft>0"],
   ['energy disables unavailable pulse control', "$('pulseBtn').disabled=!S.running||S.paused||S.energy<(S.selectedPilot==='surge'?22:28)"],
   ['charged particle oscillating drift', "if(p.type==='charged'){p.vy+=Math.sin(p.life*5+p.x*.018)*.018*dt*60"],
   ['armored particle field resistance', "typeFactor=p.type==='armored'?.58"],
+];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {
     throw new Error('Missing gameplay invariant: ' + label);

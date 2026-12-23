@@ -16,9 +16,9 @@ if (duplicates.length) {
 }
 
 const requiredChecks = [
-  ['gentle passive drift', 'p.vx+=dx*.0000012*dt*60/p.mass'],
+  ['stage-scaled passive drift', 'p.vx+=dx*.0000012*S.gravity*dt*60/p.mass'],
   ['obstacle escape resolution', 'if(d2<.0001)'],
-  ['run-wide scoring', 'S.runScore+=S.combo'],
+  ['run-wide combo scoring', 'S.runScore+=gained'],
   ['run-wide high score', 'if(S.runScore>S.high)'],
   ['resize coordinate scaling', 'const sx=W/oldW,sy=H/oldH'],
   ['aimed pulse fallback', 'S.pointer?.x??W*.48'],

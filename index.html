@@ -74,18 +74,19 @@ const cfg=[
  {target:520,time:98,name:'중력 편향',desc:'입자에 작용하는 중심 유도력이 강해졌습니다. 반응 구역 앞에서 흐름을 교정하세요.',gravity:1.8,wind:-.025,obstacles:[{x:.40,y:.10,w:.05,h:.35},{x:.57,y:.55,w:.05,h:.35}]},
  {target:600,time:105,name:'최종 군집',desc:'장갑·가속 입자와 강한 측풍을 돌파해 반응로를 안정화하세요.',gravity:2.2,wind:.045,obstacles:[{x:.28,y:.20,w:.05,h:.55},{x:.43,y:.00,w:.05,h:.30},{x:.56,y:.52,w:.05,h:.48},{x:.70,y:.18,w:.05,h:.55}]}
 ];
-const savedBest=Number(localStorage.getItem('swarmShiftBest')||0);
+const savedBest=(()=>{try{const n=Number(localStorage.getItem('swarmShiftBest')||0);return Number.isFinite(n)&&n>=0?n:0}catch(e){return 0}})();
 const profileKey='swarmShiftProfile';
+const safeInt=(value,min,max,fallback)=>{const n=Number(value);return Number.isFinite(n)?Math.min(max,Math.max(min,Math.floor(n))):fallback};
 let profile={research:0,levels:{capacitor:0,magnet:0,generator:0},maxStage:0,wins:0};
-try{const stored=JSON.parse(localStorage.getItem(profileKey)||'null');if(stored&&typeof stored==='object'){profile={...profile,...stored,levels:{...profile.levels,...(stored.levels||{})}}}}catch(e){}
-function saveProfile(){localStorage.setItem(profileKey,JSON.stringify(profile))}
+try{const stored=JSON.parse(localStorage.getItem(profileKey)||'null');if(stored&&typeof stored==='object'){profile={research:safeInt(stored.research,0,1000000000,0),levels:{capacitor:safeInt(stored.levels?.capacitor,0,5,0),magnet:safeInt(stored.levels?.magnet,0,5,0),generator:safeInt(stored.levels?.generator,0,5,0)},maxStage:safeInt(stored.maxStage,0,cfg.length-1,0),wins:safeInt(stored.wins,0,1000000000,0)}}}catch(e){}
+function saveProfile(){try{localStorage.setItem(profileKey,JSON.stringify(profile))}catch(e){}}
 function updateProfileUI(){
  $('researchPoints').textContent='연구 데이터: '+profile.research;
  $('archiveStatus').textContent='최고 도달 구역 '+(profile.maxStage+1)+' / '+cfg.length+' · 완주 '+profile.wins+'회';
  document.querySelectorAll('[data-meta]').forEach(b=>{const id=b.dataset.meta,lv=profile.levels[id]||0,cost=2+lv;b.querySelector('small').textContent='Lv.'+lv+'/5 · 비용 '+cost+' 연구 데이터';b.disabled=lv>=5||profile.research<cost});
  const badges=[profile.maxStage>=2?'혼합 군집 돌파':'혼합 군집 미돌파',profile.maxStage>=3?'특수 관문 발견':'특수 관문 미발견',profile.maxStage>=7?'최종 관문 도달':'최종 관문 미도달',profile.wins>0?'캠페인 완주':'캠페인 미완주'];
  $('achievementList').textContent=badges.join('  ·  ');
- document.querySelectorAll('[data-pilot]').forEach(b=>{const id=b.dataset.pilot,need={navigator:0,battery:2,surge:4,collector:6,guardian:8}[id],unlocked=id==='navigator'||profile.maxStage>=need||profile.wins>0;b.disabled=!unlocked;b.title=unlocked?'선택 가능':'구역 '+need+' 도달 시 해금';const small=b.querySelector('small');if(!unlocked)small.textContent='🔒 구역 '+need+' 도달 시 해금'});
+ document.querySelectorAll('[data-pilot]').forEach(b=>{const id=b.dataset.pilot,need={battery:3,surge:5,collector:7}[id],unlocked=id==='navigator'||profile.wins>0||(need?profile.maxStage>=need:false);b.disabled=!unlocked;b.title=unlocked?'선택 가능':id==='guardian'?'캠페인 완주 시 해금':'구역 '+need+' 도달 시 해금';const small=b.querySelector('small');small.dataset.baseText??=small.textContent;small.textContent=unlocked?small.dataset.baseText:'🔒 '+(id==='guardian'?'캠페인 완주 시 해금':'구역 '+need+' 도달 시 해금')});
 }
 function buyMeta(id){const lv=profile.levels[id]||0,cost=2+lv;if(lv>=5||profile.research<cost)return;profile.research-=cost;profile.levels[id]=lv+1;saveProfile();updateProfileUI();tone(620,.08)}
 
@@ -108,7 +109,7 @@ function show(id){$(id).hidden=false}function hide(id){$(id).hidden=true}
 function start(){reset();hide('start');hide('endOverlay');hide('upgradeOverlay');hide('pauseOverlay');S.running=true;S.last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function updateUI(){ui.score.textContent=S.score;ui.runScore.textContent=S.runScore;ui.target.textContent=S.target;ui.time.textContent=Math.ceil(S.time);ui.energy.textContent=Math.round(S.energy/S.maxEnergy*100)+'%';ui.affected.textContent=S.affectedCount;ui.powerValue.textContent=S.fieldPower.toFixed(2)+"×";ui.radiusValue.textContent=Math.round(S.fieldRadius)+" px";ui.combo.textContent='x'+S.combo;ui.progress.style.width=clamp(S.score/S.target*100,0,100)+'%';ui.best.textContent=S.high;ui.credits.textContent='개선 크레딧: '+S.credits+' · 개조 구매 가능';S.research=profile.research;const skillLeft=Math.max(0,Math.ceil(S.skillReadyAt-performance.now()/1000));$('skillStatus').textContent=skillLeft>0?skillLeft+'초 후 사용':S.skillMode?'스킬 발동 중':'준비 완료';document.querySelectorAll('[data-up]').forEach(b=>b.disabled=S.credits<1)}
 function tone(freq=440,duration=.06){if(!S.sound)return;try{S.audio??=new (window.AudioContext||window.webkitAudioContext)();const o=S.audio.createOscillator(),g=S.audio.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.035,S.audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,S.audio.currentTime+duration);o.connect(g);g.connect(S.audio.destination);o.start();o.stop(S.audio.currentTime+duration)}catch(e){}}
-function finishRun(win){S.running=false;S.done=true;cancelAnimationFrame(raf);if(win){profile.wins++;profile.research+=3;saveProfile();updateProfileUI()}if(S.runScore>S.high){S.high=S.runScore;localStorage.setItem('swarmShiftBest',String(S.high))}$('endEyebrow').textContent=win?'ALL SYSTEMS STABLE':'SIGNAL LOST';$('endTitle').textContent=win?'전체 실험 완료':'실험 실패';$('endText').textContent=win?cfg.length+'개 구역을 모두 통과했습니다. 누적 점수: '+S.runScore+'. 최고 총점: '+S.high+'입니다.':'목표 처리량에 도달하지 못했습니다. 이번 구간 처리량은 '+S.score+', 누적 점수는 '+S.runScore+'입니다. 필드를 입자 무리의 앞쪽에 짧게 배치해 흐름을 유도해 보세요.';show('endOverlay');updateUI()}
+function finishRun(win){S.running=false;S.done=true;cancelAnimationFrame(raf);if(win){profile.wins++;profile.research+=3;saveProfile();updateProfileUI()}if(S.runScore>S.high){S.high=S.runScore;try{localStorage.setItem('swarmShiftBest',String(S.high))}catch(e){}}$('endEyebrow').textContent=win?'ALL SYSTEMS STABLE':'SIGNAL LOST';$('endTitle').textContent=win?'전체 실험 완료':'실험 실패';$('endText').textContent=win?cfg.length+'개 구역을 모두 통과했습니다. 누적 점수: '+S.runScore+'. 최고 총점: '+S.high+'입니다.':'목표 처리량에 도달하지 못했습니다. 이번 구간 처리량은 '+S.score+', 누적 점수는 '+S.runScore+'입니다. 필드를 입자 무리의 앞쪽에 짧게 배치해 흐름을 유도해 보세요.';show('endOverlay');updateUI()}
 const upgradeCatalog=[
  {id:'field',name:'자기장 코일',desc:'필드 강도와 반경을 함께 강화합니다.',apply:()=>{S.fieldPower*=1.22;S.fieldRadius*=1.08}},
  {id:'battery',name:'고밀도 전지',desc:'최대 에너지 +25, 회복 속도 +1.2.',apply:()=>{S.maxEnergy+=25;S.energy=S.maxEnergy;S.regen+=1.2}},

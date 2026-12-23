@@ -50,7 +50,17 @@ const requiredChecks = [
   ['guardian energy shield', "S.skillMode==='guardian'?.35:1"],
   ['collector vacuum skill', "S.skillMode==='collector'&&S.pointer"],
   ['pilot skill status display', "$('skillStatus').textContent"],
-  ['touch pilot skill control', "$('skillBtn').addEventListener('click',activatePilotSkill)"]
+  ['touch pilot skill control', "$('skillBtn').addEventListener('click',activatePilotSkill)"],
+  ['persistent research profile', "const profileKey='swarmShiftProfile'"],
+  ['persistent research currency', 'profile.research++'],
+  ['permanent capacitor upgrade', 'profile.levels.capacitor*10'],
+  ['permanent magnetic upgrade', 'profile.levels.magnet*.05'],
+  ['permanent generator upgrade', 'profile.levels.generator*.5'],
+  ['pilot progression unlocks', 'profile.maxStage>=need'],
+  ['achievement archive', "$('achievementList').textContent"],
+  ['moving boss gate at key stages', '(index===3||index===7)'],
+  ['boss gate particle collision', 'obstacleCollision(p,top);obstacleCollision(p,bottom)'],
+  ['boss gate visual rendering', 'if(S.bossGate){const g=S.bossGate;ctx.save()']
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

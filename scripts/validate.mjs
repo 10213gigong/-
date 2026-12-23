@@ -43,7 +43,13 @@ const requiredChecks = [
   ['eight upgrade modules', "id:'drone'"],
   ['armored particle class', "type==='armored'"],
   ['charged particle class', "type==='charged'"],
-  ['stage-specific current mechanics', 'cfg[S.stage].wind||0']
+  ['stage-specific current mechanics', 'cfg[S.stage].wind||0'],
+  ['pilot active skill shortcut', "e.key.toLowerCase()==='q'"],
+  ['pilot skill cooldown state', 'skillReadyAt:0'],
+  ['navigator active skill', "S.skillMode==='navigator'?1.8:1"],
+  ['guardian energy shield', "S.skillMode==='guardian'?.35:1"],
+  ['collector vacuum skill', "S.skillMode==='collector'&&S.pointer"],
+  ['pilot skill status display', "$('skillStatus').textContent"]
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

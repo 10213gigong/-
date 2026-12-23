@@ -75,6 +75,11 @@ const requiredChecks = [
   ['energy disables unavailable pulse control', "$('pulseBtn').disabled=!S.running||S.paused||S.energy<(S.selectedPilot==='surge'?22:28)"],
   ['charged particle oscillating drift', "if(p.type==='charged'){p.vy+=Math.sin(p.life*5+p.x*.018)*.018*dt*60"],
   ['armored particle field resistance', "typeFactor=p.type==='armored'?.58"],
+  ['timed stage hazard cycle', 'S.hazardClock=(S.hazardClock+dt)%8'],
+  ['stage hazard active window', 'S.hazardActive=S.hazardClock>=5.2&&S.hazardClock<7.2'],
+  ['three distinct environmental hazard patterns', 'S.stage%3===1'],
+  ['hazard warning and active visualization', 'HAZARD WARNING'],
+  ['hazard status HUD feedback', "$('hazardStatus').textContent"],
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

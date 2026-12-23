@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);ba
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="mark">S</div><div><strong>SWARM SHIFT</strong><small>FIELD CONTROL LAB / BUILD 0.8</small></div></div><div class="top-right"><span class="status">군집 물리 · 연쇄 처리 · 단계형 미션</span><button id="soundBtn" aria-pressed="false">효과음 켜기</button></div></header>
+<header class="top"><div class="brand"><div class="mark">S</div><div><strong>SWARM SHIFT</strong><small>FIELD CONTROL LAB / BUILD 1.0</small></div></div><div class="top-right"><span class="status">8개 구역 · 5명 파일럿 · 8종 개조</span><button id="soundBtn" aria-pressed="false">효과음 켜기</button></div></header>
 <main class="layout">
 <section class="stage">
 <canvas id="game" aria-label="입자 군집을 조작하는 게임 화면"></canvas>
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);ba
 </section>
 <aside class="side">
 <div class="card"><h2>MISSION CONTROL</h2><div class="objective" id="mission">입자를 오른쪽 반응 구역으로 유도하세요. 목표량을 채우면 다음 구간이 열립니다.</div><div class="bar"><i id="progress"></i></div><div class="rowline"><span>최고 총점</span><b id="best">0</b></div><div class="rowline" style="margin-top:7px"><span>실험 구간</span><b id="stageNum">1 / 8</b></div></div>
-<div class="card"><h2>FIELD TOOLS</h2><div class="tools"><button class="active" data-tool="attract">끌어당김</button><button data-tool="repel">밀어내기</button></div><div class="tuning"><label for="powerControl"><span>필드 강도</span><b id="powerValue">1.00×</b></label><input id="powerControl" type="range" min="0.5" max="2" step="0.05" value="1"><label for="radiusControl"><span>영향 반경</span><b id="radiusValue">160 px</b></label><input id="radiusControl" type="range" min="80" max="240" step="5" value="160"></div><p class="note">강도와 반경을 독립적으로 조절합니다. 강도를 높여도 에너지 소모량은 동일합니다.</p></div>
+<div class="card"><h2>FIELD TOOLS</h2><div class="tools"><button class="active" data-tool="attract">끌어당김</button><button data-tool="repel">밀어내기</button></div><div class="tuning"><label for="powerControl"><span>필드 강도</span><b id="powerValue">1.00×</b></label><input id="powerControl" type="range" min="0.5" max="4" step="0.05" value="1"><label for="radiusControl"><span>영향 반경</span><b id="radiusValue">160 px</b></label><input id="radiusControl" type="range" min="80" max="420" step="5" value="160"></div><p class="note">강도와 반경을 독립적으로 조절합니다. 슬라이더 강도는 소모량에 영향을 주지 않습니다. 개조 효과는 별도로 적용됩니다.</p></div>
 <div class="card"><h2>CONTROLS</h2><div class="controls"><div class="rowline"><span>포인터 위치에 충격파</span><span class="key">SPACE</span></div><div class="rowline"><span>일시 정지</span><span class="key">P</span></div><div class="rowline"><span>재시작</span><span class="key">R</span></div><div class="rowline"><span>캐릭터 고유 스킬</span><span class="key">Q</span></div><div class="rowline"><span>필드 전환</span><span class="key">화면 버튼</span></div><div class="rowline"><span>스킬 상태</span><b id="skillStatus">준비 완료</b></div></div></div>
 <div class="card"><h2>FIELD UPGRADES</h2><div class="upgrade-list">
 <button data-up="field"><b>자기장 코일</b><small>필드 강도·반경 증가 · 1 크레딧</small></button>
@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);ba
 </div><p class="note" id="credits">개선 크레딧: 0 · 구간 통과 시 획득</p></div>
 </aside>
 </main>
-<footer class="footer"><span>SWARM SHIFT · PROTOTYPE 0.8</span><span>흐름을 읽고, 힘을 배치하고, 연쇄를 만드세요.</span></footer>
+<footer class="footer"><span>SWARM SHIFT · CAMPAIGN 1.0</span><span>흐름을 읽고, 힘을 배치하고, 연쇄를 만드세요.</span></footer>
 </div>
 <script>
 (()=>{

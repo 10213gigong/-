@@ -64,7 +64,10 @@ const requiredChecks = [
   ['safe profile integer normalization', 'const safeInt=(value,min,max,fallback)=>'],
   ['storage failure resilience', 'function saveProfile(){try{localStorage.setItem(profileKey,JSON.stringify(profile))}catch(e){}}'],
   ['pilot unlock text restoration', 'small.textContent=unlocked?small.dataset.baseText'],
-  ['guardian completion unlock rule', "id==='guardian'?'캠페인 완주 시 해금'"]
+  ['guardian completion unlock rule', "id==='guardian'?'캠페인 완주 시 해금'"],
+  ['pilot unlock stage alignment', 'need={battery:2,surge:4,collector:6}'],
+  ['pilot skill duration expiry', 'performance.now()/1000>=S.skillUntil'],
+  ['boss gate responsive resize', 'S.bossGate.x=W*.755;S.bossGate.y=H*.5']
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

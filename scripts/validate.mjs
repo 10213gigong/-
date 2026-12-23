@@ -80,6 +80,13 @@ const requiredChecks = [
   ['missed lane rejection and return', 'p.x=W*.82;p.vx=-Math.max(1.1,Math.abs(p.vx)*.72)'],
   ['active lane visual indicator', "ctx.fillText(active?'TARGET':'',W*.905,ly-42)"],
   ['target lane HUD indicator', "$('laneStatus').textContent"],
+  ['combo chain reaction threshold', 'S.combo>=4&&S.chainTier<1'],
+  ['overdrive chain reaction threshold', 'S.combo>=8&&S.chainTier<2'],
+  ['chain reaction particle pull', 'const force=(1-d/radius)*(tier===1?5.5:8.5)/p.mass'],
+  ['chain bonus score and energy reward', 'S.energy=Math.min(S.maxEnergy,S.energy+(tier===1?7:14))'],
+  ['chain reaction visual callout', "text:tier===1?'CHAIN x4  +12':'OVERDRIVE x8  +28'"],
+  ['combo tier reset after timeout', 'S.chainTier=0}updateUI()'],
+  ['chain reward HUD indicator', "$('chainStatus').textContent"],
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

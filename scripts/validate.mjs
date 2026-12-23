@@ -35,7 +35,15 @@ const requiredChecks = [
   ['collision-free numeric spatial hash keys', 'const cell=13,offset=32768,stride=65536,grid=collisionGrid'],
   ['reusable collision grid buckets', 'for(const k of collisionActiveKeys)grid.get(k).length=0'],
   ['precomputed particle render colors', 'ctx.fillStyle=p.color'],
-  ['static background rebuild on stage changes', 'rebuildBackground();seed(190+index*35)']
+  ['static background rebuild on stage changes', 'rebuildBackground();seed(190+index*35)'],
+  ['eight-stage campaign', "name:'최종 군집'"],
+  ['five selectable pilots', 'data-pilot="guardian"'],
+  ['pilot passive selection', 'function applyPilot()'],
+  ['randomized upgrade draft', 'function renderUpgradeChoices()'],
+  ['eight upgrade modules', "id:'drone'"],
+  ['armored particle class', "type==='armored'"],
+  ['charged particle class', "type==='charged'"],
+  ['stage-specific current mechanics', 'cfg[S.stage].wind||0']
 ];
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {

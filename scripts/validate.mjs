@@ -69,6 +69,9 @@ const requiredChecks = [
   ['pilot skill duration expiry', 'performance.now()/1000>=S.skillUntil'],
   ['boss gate responsive resize', 'S.bossGate.x=W*.755;S.bossGate.y=H*.5']
 ];
+  ['touch-accessible pulse action', "$('pulseBtn').addEventListener('click',pulse)"],
+  ['touch-accessible pause action', "$('pauseBtn').addEventListener('click',pause)"],
+  ['full initial permanent battery energy', 'S.maxEnergy=100+profile.levels.capacitor*10;S.energy=S.maxEnergy;'],
 for (const [label, snippet] of requiredChecks) {
   if (!html.includes(snippet)) {
     throw new Error('Missing gameplay invariant: ' + label);
